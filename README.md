@@ -9,6 +9,7 @@ A calculator for the Dux Shell bar. Click the pill to open a keypad; the last an
 - Standard calculator with memory keys and history, working left to right
 - Answers and errors shown on the bar pill
 - Keyboard input
+- Matugen colors: with dynamic theming on, the colors change with your wallpaper (the Dark, Light and Black themes change only the accent)
 - Themes (Dux sync, Dark, Light, Black), background and foreground opacity, size
 
 ## Requirements
