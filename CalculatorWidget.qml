@@ -20,25 +20,22 @@ PluginComponent {
     readonly property real sizeFactor: setting("size") < 0 ? 1 : setting("size") / 100
     readonly property var colors: makeColors(pluginData.theme || "dux")
 
-    function gray(n) {
-        return Qt.rgba(n / 255, n / 255, n / 255, 1);
-    }
-
+    // every color comes from Theme, so all styles follow the shell and matugen
     function makeColors(name) {
-        const fixed = {
-            dark: { bg: 32, number: 59, fn: 50, text: 255, sub: 160 },
-            light: { bg: 243, number: 255, fn: 230, text: 26, sub: 92 },
-            black: { bg: 0, number: 26, fn: 16, text: 255, sub: 150 }
-        }[name];
-        const base = fixed ? {
-            bg: gray(fixed.bg), number: gray(fixed.number), fn: gray(fixed.fn),
-            text: gray(fixed.text), subText: gray(fixed.sub),
-            error: name === "light" ? Qt.rgba(0.70, 0.15, 0.12, 1) : Qt.rgba(1, 0.54, 0.5, 1)
-        } : {
-            bg: Theme.surfaceContainer, number: Theme.surfaceContainerHighest, fn: Theme.surfaceContainerHigh,
-            text: Theme.surfaceText, subText: Theme.surfaceVariantText, error: Theme.error
+        const styles = {
+            deep: { bg: Theme.surface, number: Theme.surfaceContainerHigh, fn: Theme.surfaceContainer },
+            tinted: {
+                bg: Theme.blend(Theme.surfaceContainer, Theme.primary, 0.12),
+                number: Theme.blend(Theme.surfaceContainerHighest, Theme.primary, 0.1),
+                fn: Theme.blend(Theme.surfaceContainerHigh, Theme.primary, 0.1)
+            }
         };
-        // the accent always follows the shell
+        const base = styles[name] || {
+            bg: Theme.surfaceContainer, number: Theme.surfaceContainerHighest, fn: Theme.surfaceContainerHigh
+        };
+        base.text = Theme.surfaceText;
+        base.subText = Theme.surfaceVariantText;
+        base.error = Theme.error;
         base.accent = Theme.blend(base.fn, Theme.primary, 0.4);
         base.equals = Theme.primary;
         base.equalsText = Theme.primaryText;

@@ -58,7 +58,7 @@ Column {
             anchors.leftMargin: Theme.spacingS
             anchors.verticalCenter: parent.verticalCenter
             text: "Standard"
-            font.pixelSize: Theme.fontSizeLarge + 4
+            font.pixelSize: Theme.fontSizeXLarge
             color: body.colors.text
         }
 
@@ -98,7 +98,7 @@ Column {
             horizontalAlignment: Text.AlignRight
             text: Calc.display(body.host.calc)
             color: body.host.calc.error ? body.colors.error : body.colors.text
-            font.pixelSize: body.host.calc.error ? Theme.fontSizeXLarge : Theme.fontSizeXXLarge + 12
+            font.pixelSize: body.host.calc.error ? Theme.fontSizeXLarge : Theme.fontSizeDisplay
             font.weight: Font.DemiBold
             fontSizeMode: Text.HorizontalFit
             minimumPixelSize: Theme.fontSizeMedium
@@ -144,7 +144,7 @@ Column {
         Grid {
             id: keypad
             columns: 4
-            spacing: 3
+            spacing: Theme.spacingXXS
             visible: body.panel === ""
 
             Repeater {
@@ -194,7 +194,7 @@ Column {
                 color: body.colors.subText
             }
 
-            ListView {
+            DListView {
                 anchors.fill: parent
                 clip: true
                 spacing: Theme.spacingXS
