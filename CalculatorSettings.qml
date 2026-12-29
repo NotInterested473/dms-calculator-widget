@@ -372,21 +372,21 @@ PluginSettings {
 
             StyledText {
                 width: parent.width
-                text: "Add the calculator to your bar, then paste the keybind inside binds { } in your niri config."
+                text: "Add the calculator to your bar, then bind the IPC command to a key in your compositor's config. A niri example is below."
                 font.pixelSize: Theme.fontSizeSmall
                 color: Theme.surfaceVariantText
                 wrapMode: Text.WordWrap
             }
 
             CommandBox {
-                title: "niri keybind"
-                command: 'Mod+Alt+C hotkey-overlay-title="Calculator" { spawn "dms" "ipc" "call" "widget" "toggle" "calculatorWidget"; }'
+                title: "IPC command"
+                command: "dms ipc call widget toggle calculatorWidget"
                 onCopyClicked: root.copy(command)
             }
 
             CommandBox {
-                title: "IPC command"
-                command: "dms ipc call widget toggle calculatorWidget"
+                title: "Example: niri keybind"
+                command: 'Mod+Alt+C hotkey-overlay-title="Calculator" { spawn "dms" "ipc" "call" "widget" "toggle" "calculatorWidget"; }'
                 onCopyClicked: root.copy(command)
             }
         }
