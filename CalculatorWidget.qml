@@ -203,10 +203,10 @@ PluginComponent {
             readonly property int edge: root.barConfig?.position ?? 0   // 0 top, 1 bottom, 2 left, 3 right
             readonly property real baseWidth: 340
             readonly property real baseHeight: view.implicitHeight + Theme.spacingM * 2
-            readonly property real factor: Math.max(0.5, Math.min(root.sizeFactor, (win.width - 16) / baseWidth, (win.height - 80) / Math.max(1, baseHeight)))
+            readonly property real factor: Math.max(0.5, Math.min(root.sizeFactor, (win.width - Theme.spacingL) / baseWidth, (win.height - 80) / Math.max(1, baseHeight)))
 
             function clamp(v, max) {
-                return Math.max(8, Math.min(v, max - 8));
+                return Math.max(Theme.spacingS, Math.min(v, max - Theme.spacingS));
             }
 
             width: baseWidth * factor

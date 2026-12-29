@@ -148,7 +148,7 @@ PluginSettings {
 
         Item {
             width: parent.width
-            height: 32
+            height: Theme.buttonHeightXS
 
             StyledText {
                 anchors.left: parent.left
@@ -171,7 +171,7 @@ PluginSettings {
                 }
 
                 Rectangle {
-                    width: 56
+                    width: Theme.buttonHeightM
                     height: 26
                     radius: height / 2
                     color: Theme.surfaceContainerHighest
@@ -284,8 +284,8 @@ PluginSettings {
 
                             // miniature keypad
                             Rectangle {
-                                width: 56
-                                height: 40
+                                width: Theme.buttonHeightM
+                                height: Theme.buttonHeightS
                                 radius: Theme.cornerRadiusS
                                 color: tile.modelData.bg
                                 border.width: 1

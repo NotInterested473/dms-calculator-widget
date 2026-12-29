@@ -51,7 +51,7 @@ Column {
     // header
     Item {
         width: parent.width
-        height: 40
+        height: Theme.buttonHeightS
 
         StyledText {
             anchors.left: parent.left
@@ -62,27 +62,28 @@ Column {
             color: body.colors.text
         }
 
-        CalcKey {
+        DActionButton {
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
-            width: 36
-            height: 36
-            icon: "history"
-            textColor: body.colors.text
-            baseColor: body.panel === "history" ? body.colors.accent : "transparent"
-            onActivated: body.panel = body.panel === "history" ? "" : "history"
+            iconName: "history"
+            iconColor: body.colors.text
+            backgroundColor: body.panel === "history" ? body.colors.accent : "transparent"
+            onClicked: {
+                body.panel = body.panel === "history" ? "" : "history";
+                body.forceActiveFocus();
+            }
         }
     }
 
     // display
     Item {
         width: parent.width
-        height: 92
+        height: Theme.iconSize + Theme.buttonHeightM + Theme.spacingS + Theme.spacingXS
 
         StyledText {
             anchors.top: parent.top
             width: parent.width
-            height: 24
+            height: Theme.iconSize
             horizontalAlignment: Text.AlignRight
             text: body.host.calc.expr
             color: body.colors.subText
@@ -94,7 +95,7 @@ Column {
         StyledText {
             anchors.bottom: parent.bottom
             width: parent.width
-            height: 64
+            height: Theme.buttonHeightM + Theme.spacingS
             horizontalAlignment: Text.AlignRight
             text: Calc.display(body.host.calc)
             color: body.host.calc.error ? body.colors.error : body.colors.text
@@ -116,7 +117,7 @@ Column {
             CalcKey {
                 required property string modelData
                 width: body.width / 6
-                height: 30
+                height: Theme.buttonHeightXXS
                 label: modelData === "M-" ? "M−" : modelData
                 textSize: Theme.fontSizeSmall
                 baseColor: "transparent"
@@ -165,7 +166,7 @@ Column {
                     readonly property bool isEquals: modelData.k === "="
 
                     width: (body.width - keypad.spacing * 3) / 4
-                    height: 46
+                    height: Theme.buttonHeightS + Theme.spacingXS + Theme.spacingXXS
                     label: modelData.t
                     icon: modelData.i || ""
                     textSize: isNumber || isEquals ? Theme.fontSizeXLarge : Theme.fontSizeLarge

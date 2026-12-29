@@ -2,7 +2,7 @@
   "id": "calculatorWidget",
   "name": "Calculator Widget",
   "description": "Standard calculator in the bar with a pop-out keypad; shows answers and errors on the pill",
-  "version": "2.6.1",
+  "version": "2.7.0",
   "author": "notinterested",
   "type": "widget",
   "capabilities": ["dankbar-widget"],
