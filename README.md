@@ -1,41 +1,69 @@
 # Calculator Widget
 
-A calculator for the Dux Shell bar. Click the pill to open a keypad; the last answer or error stays on the pill.
+A keypad calculator for the Dux Shell bar. Click the pill to open it, and the last answer or error stays visible on your bar.
 
 ![Calculator Widget](screenshot.png)
 
+## Install
+
+    dms plugins install calculatorWidget
+
+Then open Settings > Plugins, enable Calculator Widget and add it to your bar.
+
 ## Features
 
-- Standard calculator with memory keys and history, working left to right
+- Real keypad with %, 1/x, x², √x and +/-
 - Answers and errors shown on the bar pill
-- Keyboard input
-- Matugen colors: with dynamic theming on, the colors change with your wallpaper
-- Styles (Dux sync, Deep, Tinted), background and foreground opacity, size
+- Memory keys and history
+- Full keyboard input, plus copy to clipboard
+- Matugen colors: with dynamic theming on, the calculator changes with your wallpaper
+- Three styles (Dux sync, Deep, Tinted), with adjustable opacity and size
+
+It works like a standard calculator, evaluating left to right.
+
+## Use
+
+| Action | Result |
+| --- | --- |
+| Left click the pill | Open or close |
+| Right click the pill | Copy the displayed number |
+| Middle click the pill | Clear |
+
+| Key | Result |
+| --- | --- |
+| `0-9` `.` `+` `-` `*` `/` `%` | Enter numbers and operators |
+| Enter | Equals |
+| Backspace / Delete | Delete a digit / CE |
+| `C` | Clear |
+| F9 | +/- |
+| Ctrl+C | Copy |
+| Esc | Close |
+
+History and memory last until the shell restarts.
+
+## Keyboard shortcut
+
+Bind this command to a key in your compositor:
+
+    dms ipc call widget toggle calculatorWidget
+
+niri example, inside `binds { }`:
+
+    Mod+Alt+C hotkey-overlay-title="Calculator" { spawn "dms" "ipc" "call" "widget" "toggle" "calculatorWidget"; }
 
 ## Requirements
 
-Dux Shell 2.2.0 or newer. No external packages. Tested on niri.
+Dux Shell 2.2.0 or newer. No external packages. Tested on niri only; reports from other compositors are welcome.
 
-## Install
+## Manual install
 
     git clone https://github.com/NotInterested473/dms-calculator-widget ~/.config/dms/plugins/calculatorWidget
     dms restart
 
-Open Settings > Plugins, scan, enable Calculator Widget and add it to your bar.
-
-## Use
-
-- Left click the pill: open or close
-- Right click: copy the displayed number
-- Middle click: clear
-- Keys: 0-9 . + - * / % Enter, Backspace, Delete (CE), C (clear), F9 (+/-), Ctrl+C (copy), Esc (close)
-
-Shortcut command:
-
-    dms ipc call widget toggle calculatorWidget
-
-History and memory last until the shell restarts.
-
 ## Versioning
 
 MAJOR.MINOR.PATCH: large changes bump the first number, small changes the middle, error fixes the last.
+
+## License
+
+[MIT](LICENSE)
