@@ -15,6 +15,7 @@ Then open Settings > Plugins, enable Calculator Widget and add it to your bar.
 - Real keypad with %, 1/x, x², √x and +/-
 - Answers and errors shown on the bar pill
 - Memory keys and history
+- Pin button: keeps the calculator open while you use other windows
 - Full keyboard input, plus copy to clipboard
 - Matugen colors: with dynamic theming on, the calculator changes with your wallpaper
 - Three styles (Dux sync, Deep, Tinted), with adjustable opacity and size
@@ -38,6 +39,8 @@ It works like a standard calculator, evaluating left to right.
 | F9 | +/- |
 | Ctrl+C | Copy |
 | Esc | Close |
+
+The pin button in the header keeps the calculator open when you click elsewhere. Click the calculator again to type in it. Esc or the bar pill closes it and removes the pin.
 
 History and memory last until the shell restarts.
 

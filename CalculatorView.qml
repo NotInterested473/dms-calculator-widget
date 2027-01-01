@@ -63,6 +63,7 @@ Column {
         }
 
         CalcKey {
+            id: historyKey
             anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
             width: 36
@@ -71,6 +72,21 @@ Column {
             textColor: body.colors.text
             baseColor: body.panel === "history" ? body.colors.accent : "transparent"
             onActivated: body.panel = body.panel === "history" ? "" : "history"
+        }
+
+        CalcKey {
+            anchors.right: historyKey.left
+            anchors.rightMargin: Theme.spacingXS
+            anchors.verticalCenter: parent.verticalCenter
+            width: 36
+            height: 36
+            icon: "push_pin"
+            textColor: body.colors.text
+            baseColor: body.host.pinned ? body.colors.accent : "transparent"
+            onActivated: {
+                body.host.pinned = !body.host.pinned;
+                body.forceActiveFocus();
+            }
         }
     }
 

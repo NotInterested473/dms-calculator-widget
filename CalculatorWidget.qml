@@ -44,6 +44,8 @@ PluginComponent {
 
     // where to open, filled in when the pill is clicked
     property bool panelOpen: false
+    // pinned: stays open while you work elsewhere; closing it unpins
+    property bool pinned: false
     property var panelScreen: null
     property real anchorX: 0
     property real anchorY: 0
@@ -160,12 +162,24 @@ PluginComponent {
         readonly property real renderedAlignedWidth: panel.width
         readonly property real renderedAlignedHeight: panel.height
 
+        // the shell calls this when another popout opens
         function close() {
-            root.panelOpen = false;
+            if (!root.pinned)
+                root.panelOpen = false;
         }
     }
 
-    onPanelOpenChanged: panelOpen ? PopoutManager.showPopout(surfaceHandle) : PopoutManager.hidePopout(surfaceHandle)
+    onPanelOpenChanged: {
+        if (panelOpen) {
+            PopoutManager.showPopout(surfaceHandle);
+        } else {
+            PopoutManager.hidePopout(surfaceHandle);
+            pinned = false;
+        }
+    }
+    // unpinning makes it the active popout again
+    onPinnedChanged: if (!pinned && panelOpen)
+        PopoutManager.showPopout(surfaceHandle)
     Component.onDestruction: if (panelOpen)
         PopoutManager.hidePopout(surfaceHandle)
 
@@ -178,8 +192,14 @@ PluginComponent {
         exclusionMode: ExclusionMode.Ignore
         WlrLayershell.layer: WlrLayer.Overlay
         // let the screenshot selector have the keyboard while it is up
-        WlrLayershell.keyboardFocus: root.panelOpen && !PopoutManager.screenshotActive ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
+        WlrLayershell.keyboardFocus: !root.panelOpen || PopoutManager.screenshotActive ? WlrKeyboardFocus.None : (root.pinned ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.Exclusive)
         WlrLayershell.namespace: "dms-plugin:calculator"
+
+        // when pinned only the calculator takes input, the rest clicks through
+        property Region pinRegion: Region {
+            item: panel
+        }
+        mask: root.pinned ? pinRegion : null
 
         anchors {
             top: true
